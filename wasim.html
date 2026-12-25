@@ -1,0 +1,52 @@
+>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Provider — Demo</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0d0d12;color:#f5f5f7;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+  main{width:min(100% - 36px,580px);margin:0 auto;padding:64px 0 48px}
+  h1{font-size:clamp(28px,6vw,38px);letter-spacing:1px;text-align:center;margin:0 0 54px;font-weight:800}
+  h1 span{color:#4285f4}
+  .note{border:1px solid #303039;background:#17171e;border-radius:18px;padding:22px 24px;color:#b9bac4;line-height:1.6;margin-bottom:42px}
+  .note strong{color:#f2f2f5}
+  .providers{display:grid;gap:18px}
+  button{width:100%;height:98px;border:1px solid #303039;border-radius:20px;background:#17171d;color:#f4f4f6;display:flex;align-items:center;gap:28px;padding:0 34px;font-size:clamp(17px,4vw,23px);font-weight:700;cursor:pointer;transition:.15s}
+  button:hover{background:#20202a;border-color:#555563}
+  button:focus-visible{outline:3px solid #4285f4;outline-offset:3px}
+  .logo{width:40px;height:40px;display:grid;place-items:center;font-size:31px;font-weight:800;flex:none}
+  .google{font-size:35px;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);color:transparent;background-clip:text}
+  .facebook{color:#1877f2}.apple{color:white}.huawei{color:#e6003d}.xlogo{color:white}.vk{color:#2787f5}
+  .status{margin:24px 4px 0;color:#aeb0bb;text-align:center;line-height:1.5;font-size:14px;min-height:42px}
+  footer{text-align:center;color:#777985;font-size:12px;margin-top:30px}
+  @media(max-width:420px){main{padding-top:52px}button{height:84px;padding:0 24px;gap:22px}.note{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>⚡ EAT <span>GENERATOR</span></h1>
+  <div class="note"><strong>ⓘ Note:</strong> This is a visual demo. Provider buttons do not collect passwords or grant account access. Real sign-in must use each provider’s official authentication flow.</div>
+  <section class="providers" aria-label="Sign-in provider demo">
+    <button type="button" data-provider="Google"><span class="logo google">G</span><span>Continue with Google</span></button>
+    <button type="button" data-provider="Facebook"><span class="logo facebook">f</span><span>Continue with Facebook</span></button>
+    <button type="button" data-provider="Apple"><span class="logo apple">●</span><span>Continue with Apple</span></button>
+    <button type="button" data-provider="Huawei"><span class="logo huawei">✿</span><span>Continue with Huawei</span></button>
+    <button type="button" data-provider="X"><span class="logo xlogo">𝕏</span><span>Continue with X</span></button>
+    <button type="button" data-provider="VK"><span class="logo vk">ᴠκ</span><span>Continue with VK</span></button>
+  </section>
+  <p class="status" id="status" role="status">Choose a provider to preview the demo interaction.</p>
+  <footer>Demo interface · No passwords or verification codes are requested here.</footer>
+</main>
+<script>
+  const status = document.getElementById('status');
+  document.querySelectorAll('button[data-provider]').forEach(button => {
+    button.addEventListener('click', () => {
+      status.textContent = button.dataset.provider +
+        ' sign-in is not connected yet. Configure the provider’s official OAuth setup before enabling real sign-in.';
+    });
+  });
+</script>
+</body>
+</html>
